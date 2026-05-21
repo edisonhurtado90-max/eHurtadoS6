@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="eHurtadoS6.Views.vEstudiantes"
+             Title="Estudiantes">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- Título -->
+        <Label
+            Text="Consumo de WS / Estudiantes"
+            FontSize="20"
+            FontAttributes="Bold"
+            TextColor="Blue"
+            HorizontalOptions="Center" />
+
+        <!-- Encabezados -->
+        <Grid ColumnSpacing="1"
+              BackgroundColor="White">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="80"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Column="0"
+                   Text="Código"
+                   BackgroundColor="Blue"
+                   Padding="5"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="1"
+                   Text="Nombre"
+                   BackgroundColor="Blue"
+                   Padding="5"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="2"
+                   Text="Apellido"
+                   BackgroundColor="Blue"
+                   Padding="5"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="3"
+                   Text="Edad"
+                   BackgroundColor="Blue"
+                   Padding="5"
+                   FontAttributes="Bold"/>
+        </Grid>
+
+        <!-- Lista de estudiantes -->
+        <ListView x:Name="ListaEstudiantes"
+                  SeparatorVisibility="None">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid ColumnSpacing="1"
+                              RowSpacing="1"
+                              BackgroundColor="White">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="80"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                                   Text="{Binding codigo}"
+                                   BackgroundColor="White"
+                                   Padding="5"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding nombre}"
+                                   BackgroundColor="White"
+                                   Padding="5"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding apellido}"
+                                   BackgroundColor="White"
+                                   Padding="5"/>
+
+                            <Label Grid.Column="3"
+                                   Text="{Binding edad}"
+                                   BackgroundColor="White"
+                                   Padding="5"
+                                   HorizontalTextAlignment="Center"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </VerticalStackLayout>
+</ContentPage>
